@@ -22,3 +22,25 @@ export const CASES = [
   // Le nom du pavillon doit battre un simple mot d'aspect (« ouvert », « samedi »)
   ['le CRX est-il ouvert samedi', 'crx'], ['à quelle heure ferme la bibliothèque', 'bibliotheque']
 ];
+
+// 25 formulations réelles, écrites comme des étudiants les tapent (oral, fautes, sigles, anglais).
+// La réponse attendue est la BONNE fiche, pas celle que la recherche donne aujourd'hui : les questions listées
+// dans KNOWN sont encore mal servies, elles sont affichées à chaque exécution pour ne pas les oublier.
+export const REAL = [
+  ['c quoi le crx', 'crx'], ['où je peux imprimer', ['impression', 'c-impression-gratuite']], ['jpeux tu manger ou', 'alimentation'],
+  ['horaire du ssc', ['none']], // sigle absent de la base : mieux vaut ne pas deviner
+  ['le gym est ouvert a quelle heure', ['c-ou-est-gym', 'l-heures-femmes-gym']],
+  ['comment je menvoie un courriel a mon prof', 'u-ti-professeurs'], ['cest ou la bibli', ['bibliotheque', 'd-morisset']],
+  ['je cherche une job sur le campus', ['h-emploi-campus', 'carriere']], ['how much is the upass', 'd-upass-cout'],
+  ['what time does the library close', ['bibliotheque', 'd-morisset']], ['i lost my student card', ['c-carte-perdue', 'c-objets-perdus']],
+  ['ou est le bâtiment 800 king edward', 'site'], ['je suis malade je peux tu manquer un examen', 'b-declaration-absence-examen'],
+  ['bus pass', ['d-upass-utiliser', 'd-upass-cout']], ['comment obtenir un relevé de notes', 'releves'],
+  ['residence move in date', ['d-emmenagement', 'logement-residence']], ['quand sont les examens finaux', ['examens-session', 'dates']],
+  ['uottawa email', 'e-courriel-outlook'], ['comment contacter mon conseiller academique', ['none']],
+  ['pavillon des sciences', ['fss', 'site', 'd-biosciences']], ['je veux abandonner un cours', ['retrait', 'zc-abandon-cours-offre']],
+  ['financial aid', 'bourses'], ['ou est le service de sante', 'sante'], ['infirmiere', 'sante'],
+  ['comment réserver une salle détude', 'salle-etude']
+];
+// Formulations connues comme mal servies (à corriger : contenu, sigles ou vocabulaire de la base).
+export const KNOWN = ['c quoi le crx', 'horaire du ssc', 'cest ou la bibli', 'how much is the upass',
+  'ou est le bâtiment 800 king edward', 'pavillon des sciences', 'ou est le service de sante', 'infirmiere'];

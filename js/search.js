@@ -169,7 +169,7 @@ const FACET = new Set(`heure heures horaire horaires ouvert ouverte ouverts ouve
 const facetWeight = (parts) => (parts.every((w) => FACET.has(w)) ? 0.4 : 1);
 
 // Réglages (ajustés avec le banc d'essai tests/essais.mjs)
-export const TUNE = { answerWeight: 0.35, minScore: 2.5, minCover: 0.5, sureScore: 5, focus: 10, focusIdf: true, whereBonus: 2, tri: 10, sem: 60, semFloor: 0.8, semSure: 0.84 };
+export const TUNE = { answerWeight: 0.35, minScore: 2.5, minCover: 0.5, sureScore: 5, focus: 10, focusIdf: true, wTitle: 0.6, whereBonus: 2, tri: 10, sem: 60, semFloor: 0.8, semSure: 0.84 };
 function score(item, n, qwords, cats) {
   let s = 0, exact = 0;
   const hit = new Set(); // mots de la question expliqués par cette fiche
@@ -204,8 +204,18 @@ function score(item, n, qwords, cats) {
     for (const w of set) { const k = TUNE.focusIdf ? idf(w) : 1; all += k; if (qwords.includes(w)) m += k; }
     focus = Math.max(focus, m / all);
   }
+  // (Buffy) Les mots de la question de la fiche pèsent plus lourd que les mots-clés : chaque mot du sujet réellement
+  // nommé dans la question de la fiche (son « titre ») compte en plus, pondéré par sa rareté. « Où se trouve le centre
+  // de santé… » nomme « santé » ; une fiche qui partage un seul mot-clé (« C'est quoi le club HerHealth ? ») non, même
+  // si elle en empile davantage. Les mots d'aspect sont exclus : « ouvert », « samedi », « prix » disent ce qui est
+  // demandé, pas de quoi on parle.
+  let about = 0;
+  for (const w of qwords) {
+    if (w.length < 3 || FACET.has(w)) continue;
+    if (item.qfr.has(w) || item.qen.has(w)) about += TUNE.focusIdf ? idf(w) : 1;
+  }
   const base = exact ? s : s * 0.6; // score sans le bonus de ciblage : sert au seuil « correspondance très forte »
-  if (exact) s += TUNE.focus * focus;
+  if (exact) s += TUNE.focus * focus + TUNE.wTitle * about;
   const content = qwords.filter((w) => w.length >= 3);
   const cover = content.length ? content.filter((w) => hit.has(w)).length / content.length : 1;
   // Seulement des mots « presque pareils » (fautes de frappe) : indice faible (« blague » ressemble à « bague »)
@@ -287,20 +297,29 @@ const DOT = '\u2024';
 const sentences = (t) => (t.replace(/\b([ap])\.m\.?(?=\s|$)/gi, `$1${DOT}m${DOT}`).match(/[^.!?…]+[.!?…]+(?:\s+|$)|[^.!?…]+$/g) || [t])
   .map((x) => x.trim().replaceAll(DOT, '.')).filter(Boolean);
 
-// Réponse de la fiche, cadrée sur la question : même contenu officiel, phrase la plus pertinente en premier.
-export function focusAnswer(entry, question, lang = 'fr') {
+// Meilleure phrase pour cette question, et ce qu'elle prouve : porte-t-elle le chiffre demandé (facet) et
+// parle-t-elle du sujet demandé (subject) ? Sert au cadrage de la réponse. (Choisir la fiche elle-même avec ce signal
+// a été mesuré sur le banc : 0 à 5 questions changées, jusqu'à 4 perdues — le classement reste donc seul juge.)
+function bestSentence(entry, question, lang = 'fr') {
   const text = String(entry?.answer?.[lang] || entry?.answer?.fr || '');
   const parts = sentences(text);
-  if (parts.length < 2) return text;
   const asked = NO_ACCENT(question);
-  const facets = FACETS.filter((f) => f.q.test(asked)); // question sans point précis : on laisse l'ordre officiel
-  if (!facets.length) return text;
-  const own = new Set([...words(entry.question?.fr || ''), ...words(entry.question?.en || '')]); // mots qui nomment le sujet, pas ce qui est demandé
-  const qw = words(asked).filter((w) => w.length > 2 && !own.has(w));
-  const scored = parts.map((s, i) => ({
-    s, i, k: facets.reduce((a, f) => a + (f.s.test(s) ? 2 : 0), 0) + qw.reduce((a, w) => a + (new Set(words(s)).has(w) ? 1 : 0), 0)
-  }));
-  const best = scored.reduce((a, b) => (b.k > a.k ? b : a), scored[0]);
+  const facets = FACETS.filter((f) => f.q.test(asked));
+  // Le sujet demandé, sans les mots d'aspect : « le gym est ouvert à quelle heure » → « gym ».
+  const subj = words(asked).filter((w) => w.length > 2 && !FACET.has(w));
+  const scored = parts.map((s, i) => {
+    const sw = new Set(words(s));
+    const facet = facets.filter((f) => f.s.test(s)).length;
+    const subject = subj.filter((w) => sw.has(w)).length;
+    return { s, i, facet, subject, k: facet * 3 + subject * 2 }; // le chiffre d'abord, puis le sujet
+  });
+  return { text, parts, facets, scored, best: scored.reduce((a, b) => (b.k > a.k ? b : a), scored[0]) };
+}
+
+// Réponse de la fiche, cadrée sur la question : même contenu officiel, phrase la plus pertinente en premier.
+export function focusAnswer(entry, question, lang = 'fr') {
+  const { text, parts, facets, scored, best } = bestSentence(entry, question, lang);
+  if (parts.length < 2 || !facets.length) return text; // question sans point précis : on laisse l'ordre officiel
   if (best.i === 0 || best.k < 2 || best.k <= scored[0].k || ANAPHORA.test(best.s)) return text; // « C'est là que… » ne peut pas ouvrir la réponse
   return [best.s, ...parts.filter((_, i) => i !== best.i)].join(' ');
 }

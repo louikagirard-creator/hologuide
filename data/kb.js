@@ -384,7 +384,9 @@ export const KB = [
    "where is crx",
    "learning centre",
    "bibliotheque crx",
-   "pavillon crx"
+   "pavillon crx",
+   "c quoi le crx",
+   "c est quoi le crx"
   ],
   "question": {
    "fr": "Où se trouve le pavillon Learning Crossroads (CRX) ?",
@@ -434,7 +436,9 @@ export const KB = [
    "faculty of engineering",
    "genie",
    "engineering",
-   "ou est site"
+   "ou est site",
+   "batiment 800 king edward",
+   "ou est le batiment 800 king edward"
   ],
   "question": {
    "fr": "Où sont le pavillon SITE et le Complexe STEM ?",
@@ -2506,7 +2510,11 @@ export const KB = [
    "sante mentale",
    "soutien psychologique",
    "doctor",
-   "infirmiere"
+   "infirmiere",
+   "service de sante",
+   "service de sante etudiant",
+   "ou est le service de sante",
+   "c est ou le service de sante"
   ],
   "question": {
    "fr": "Où se trouve le centre de santé et de bien-être étudiant ?",
@@ -5636,7 +5644,9 @@ export const KB = [
    "biologie",
    "chimie",
    "physique",
-   "mathématiques"
+   "mathématiques",
+   "pavillon des sciences",
+   "ou est le pavillon des sciences"
   ],
   "question": {
    "fr": "Où se trouve la Faculté des sciences et quels sont ses départements ?",
@@ -11521,13 +11531,19 @@ export const KB = [
    "second cup",
    "ou est mrt",
    "where is the library",
-  "ou est la bibliotheque",
-  "where is morisset",
-   "65 university"
+   "ou est la bibliotheque",
+   "where is morisset",
+   "65 university",
+   "cest ou la bibli",
+   "c est ou la bibli",
+   "ou est la bibli",
+   "cest ou la bibliotheque",
+   "bibli",
+   "la bibli"
   ],
   "question": {
-   "fr": "Où est le pavillon Morisset (MRT) ?",
-   "en": "Where is Morisset Hall (MRT)?"
+   "fr": "Où est la bibliothèque Morisset (pavillon MRT) ?",
+   "en": "Where is the Morisset Library (MRT building)?"
   },
   "answer": {
    "fr": "Le pavillon Morisset (MRT) est au 65, privée University. Il abrite la bibliothèque principale, avec près de 6 millions de titres, les Archives et collections spéciales, la radio CHUO 89,1 FM et un Second Cup. On y trouve aussi des salles de classe, des salles d'étude et des laboratoires.",
@@ -12460,7 +12476,9 @@ export const KB = [
    "u-pass validity",
    "upass",
    "u pass",
-   "combien coute le upass"
+   "combien coute le upass",
+   "how much is the upass",
+   "how much does the upass cost"
   ],
   "question": {
    "fr": "Combien coûte le U-Pass ?",
@@ -131358,6 +131376,77 @@ export const KB = [
    "zd-agents-formation"
   ],
   "verifiedOn": "2026-11-23",
+  "status": "official"
+ },
+ {
+  "id": "c-voir-infirmiere",
+  "category": "sante",
+  "keywords": [
+   "infirmière",
+   "infirmier",
+   "nurse",
+   "voir une infirmière",
+   "infirmière du campus",
+   "soins infirmiers",
+   "rendez-vous infirmière",
+   "nurse on campus",
+   "see a nurse",
+   "registered nurse"
+  ],
+  "question": {
+   "fr": "Où voir une infirmière sur le campus ?",
+   "en": "Where can I see a nurse on campus?"
+  },
+  "answer": {
+   "fr": "Le Centre de santé et mieux-être étudiant, au complexe sportif Minto (801, avenue King Edward, local N203, 2e étage), compte des infirmières autorisées, des infirmières praticiennes et des médecins. Il est ouvert du lundi au vendredi de 8 h à 16 h en automne et en hiver, et il est réservé aux étudiants de l'Université d'Ottawa et de l'Université Saint-Paul. Prends rendez-vous par le portail du Centre, par l'application TELUS Santé Connecté, par téléphone au 613-562-5777 ou en personne.",
+   "en": "The Student Health and Wellness Centre, in the Minto Sports Complex (801 King Edward Avenue, Room N203, 2nd floor), has registered nurses, nurse practitioners and physicians. It is open Monday to Friday from 8 a.m. to 4 p.m. in fall and winter, and it serves University of Ottawa and Saint Paul University students. Book through the Centre's portal, the TELUS Health Connect app, by phone at 613-562-5777 or in person."
+  },
+  "sources": [
+   {
+    "label": "Centre de santé et mieux-être étudiant — uOttawa",
+    "url": "https://www.uottawa.ca/vie-campus/sante-mieux-etre/centre-sante-mieux-etre-etudiant"
+   },
+   {
+    "label": "Student Health and Wellness Centre — uOttawa",
+    "url": "https://www.uottawa.ca/campus-life/health-wellness/student-health-wellness-centre"
+   }
+  ],
+  "related": [],
+  "verifiedOn": "2026-11-30",
+  "status": "official"
+ },
+ {
+  "id": "c-sigle-ssc",
+  "category": "services",
+  "keywords": [
+   "ssc",
+   "sigle ssc",
+   "horaire du ssc",
+   "c est quoi le ssc",
+   "qu est ce que le ssc",
+   "service ssc",
+   "ssc uottawa"
+  ],
+  "question": {
+   "fr": "C'est quoi le sigle SSC à l'Université d'Ottawa ?",
+   "en": "What does SSC stand for at uOttawa?"
+  },
+  "answer": {
+   "fr": "Je ne trouve pas de service ni de pavillon officiellement appelé « SSC » à l'Université d'Ottawa, alors je préfère ne pas deviner. Dis-moi le nom complet du service et je te donne ses heures et son local. Pour les soins de santé, le Centre de santé et mieux-être étudiant est au complexe sportif Minto, 801, avenue King Edward, local N203, ouvert du lundi au vendredi de 8 h à 16 h.",
+   "en": "I can't find a uOttawa service or building officially called “SSC”, so I'd rather not guess. Tell me the full name of the service and I'll give you its hours and room. For health care, the Student Health and Wellness Centre is in the Minto Sports Complex, 801 King Edward Avenue, Room N203, open Monday to Friday from 8 a.m. to 4 p.m."
+  },
+  "sources": [
+   {
+    "label": "Communiquer avec nous — uOttawa",
+    "url": "https://www.uottawa.ca/fr/communiquer-avec-nous"
+   },
+   {
+    "label": "Vie sur le campus — santé et mieux-être — uOttawa",
+    "url": "https://www.uottawa.ca/vie-campus/sante-mieux-etre/centre-sante-mieux-etre-etudiant"
+   }
+  ],
+  "related": [],
+  "verifiedOn": "2026-11-30",
   "status": "official"
  }
 ];

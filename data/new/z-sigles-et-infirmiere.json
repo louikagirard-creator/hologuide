@@ -1,0 +1,32 @@
+[
+ {
+  "id": "c-voir-infirmiere",
+  "category": "sante",
+  "keywords": ["infirmière", "infirmier", "nurse", "voir une infirmière", "infirmière du campus", "soins infirmiers", "rendez-vous infirmière", "nurse on campus", "see a nurse", "registered nurse"],
+  "question": { "fr": "Où voir une infirmière sur le campus ?", "en": "Where can I see a nurse on campus?" },
+  "answer": {
+   "fr": "Le Centre de santé et mieux-être étudiant, au complexe sportif Minto (801, avenue King Edward, local N203, 2e étage), compte des infirmières autorisées, des infirmières praticiennes et des médecins. Il est ouvert du lundi au vendredi de 8 h à 16 h en automne et en hiver, et il est réservé aux étudiants de l'Université d'Ottawa et de l'Université Saint-Paul. Prends rendez-vous par le portail du Centre, par l'application TELUS Santé Connecté, par téléphone au 613-562-5777 ou en personne.",
+   "en": "The Student Health and Wellness Centre, in the Minto Sports Complex (801 King Edward Avenue, Room N203, 2nd floor), has registered nurses, nurse practitioners and physicians. It is open Monday to Friday from 8 a.m. to 4 p.m. in fall and winter, and it serves University of Ottawa and Saint Paul University students. Book through the Centre's portal, the TELUS Health Connect app, by phone at 613-562-5777 or in person."
+  },
+  "sources": [
+   { "label": "Centre de santé et mieux-être étudiant — uOttawa", "url": "https://www.uottawa.ca/vie-campus/sante-mieux-etre/centre-sante-mieux-etre-etudiant" },
+   { "label": "Student Health and Wellness Centre — uOttawa", "url": "https://www.uottawa.ca/campus-life/health-wellness/student-health-wellness-centre" }
+  ],
+  "verifiedOn": "2026-11-30"
+ },
+ {
+  "id": "c-sigle-ssc",
+  "category": "services",
+  "keywords": ["ssc", "sigle ssc", "horaire du ssc", "c est quoi le ssc", "qu est ce que le ssc", "service ssc", "ssc uottawa"],
+  "question": { "fr": "C'est quoi le sigle SSC à l'Université d'Ottawa ?", "en": "What does SSC stand for at uOttawa?" },
+  "answer": {
+   "fr": "Je ne trouve pas de service ni de pavillon officiellement appelé « SSC » à l'Université d'Ottawa, alors je préfère ne pas deviner. Dis-moi le nom complet du service et je te donne ses heures et son local. Pour les soins de santé, le Centre de santé et mieux-être étudiant est au complexe sportif Minto, 801, avenue King Edward, local N203, ouvert du lundi au vendredi de 8 h à 16 h.",
+   "en": "I can't find a uOttawa service or building officially called “SSC”, so I'd rather not guess. Tell me the full name of the service and I'll give you its hours and room. For health care, the Student Health and Wellness Centre is in the Minto Sports Complex, 801 King Edward Avenue, Room N203, open Monday to Friday from 8 a.m. to 4 p.m."
+  },
+  "sources": [
+   { "label": "Communiquer avec nous — uOttawa", "url": "https://www.uottawa.ca/fr/communiquer-avec-nous" },
+   { "label": "Vie sur le campus — santé et mieux-être — uOttawa", "url": "https://www.uottawa.ca/vie-campus/sante-mieux-etre/centre-sante-mieux-etre-etudiant" }
+  ],
+  "verifiedOn": "2026-11-30"
+ }
+]

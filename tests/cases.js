@@ -7,7 +7,10 @@ export const CASES = [
   // Salutations telles qu'elles sont dites à la borne : le sujet qui suit ne doit pas être avalé
   ['salutations', 'hello'], ['mes salutations', 'hello'], ['cc', 'hello'], ['good day', 'hello'], ['bonjour les amis', 'hello'],
   ['tu fais quoi', 'smalltalk'], ['merci c est tout', 'thanks'],
-  ['bonjour la bibliothèque', ['bibliotheque', 'za-wifi-biblio']], ['salut la bibli', ['bibliotheque', 'd-morisset', 'za-wifi-biblio']],
+  ['bonjour la bibliothèque', ['bibliotheque']], ['salut la bibli', ['d-morisset', 'bibliotheque']],
+  // Questions courtes avec mots parasites : le sujet doit gagner, pas un mot de la phrase parasite
+  ['la bibli', ['d-morisset', 'bibliotheque']], ['la bibliothèque', ['bibliotheque', 'd-morisset']],
+  ['salut je cherche la cafet', ['c-salle-a-manger', 'alimentation']], ['la cafet', ['c-salle-a-manger', 'alimentation']],
   ['bonjour le gym', 'c-ou-est-gym'], ['bonjour combien coûte le U-Pass', 'd-upass-cout'],
   ['ou est la biblioteque', 'bibliotheque'], ['parking on campus', 'stationnement'], ['code qr', 'resume-qr'],
   // Base élargie (novembre 2026)

@@ -8,7 +8,9 @@ export const STOP = new Set(('le la les un une des de du d l au aux et ou a à e
   'the a an of to in on at for and or is are am be i you he she it we they my your his her its our their what which who how where when do does can ' +
   'want need please svp stp est-ce ca ça c s t es suis etes moi toi e d ve when why pourquoi quand ' +
   // langage parlé et verbes passe-partout : ils ne disent rien du sujet (« c koi », « genre », « gonna »)
-  'koi ki quoi cest jai etre avoir aller faut falloir genre pis ben bin coudonc voudrais aimerais savoir dire dois doit devrait pourrais puis vais va ' +
+  'koi ki quoi cest jai etre avoir aller faut falloir genre pis ben bin coudonc vais va ' +
+  // verbes de recherche : « je cherche la cafet » parle de la cafet, pas de la recherche
+  'cherche chercher cherchent voudrais aimerais savoir dire dois doit devrait pourrais puis ' +
   'know tell get got gonna wanna like just also any some there here this that these those have has had will would could should may might much many ' +
   'very really im ive dont cant thats whats theres anyone someone somebody quelqu quelquun anything something thing chose truc affaire').split(' '));
 // Détresse : redirection immédiate vers le soutien (jamais de conseil). Liste volontairement large : mieux vaut
@@ -113,6 +115,7 @@ const SYN = [[' egare ', ' perdu '], [' egaree ', ' perdue '], [' paume ', ' per
   [' parking ', ' stationnement '], [' cell ', ' telephone '], [' ordi ', ' ordinateur '], [' laptop ', ' ordinateur portable '], [' prof ', ' professeur '], [' labo ', ' laboratoire '],
   [' rez ', ' residence '], [' res ', ' residence '], [' asso ', ' association '], [' fac ', ' faculte '], [' prereq ', ' prealable prerequisite '], [' prereqs ', ' prealable prerequisite '],
   [' appart ', ' appartement '], [' proprio ', ' proprietaire '], [' intl ', ' international '], [' uni ', ' universite '], [' physio ', ' physiotherapie '],
+  [' cafet ', ' cafeteria '], [' caf ', ' cafeteria '],
   [' ergo ', ' ergotherapie '], [' doc ', ' document '], [' toilet ', ' toilette '], [' restroom ', ' toilette '], [' prep ', ' preparer '], [' tabarret ', ' tabaret ']];
 const expand = (n) => { let x = n; for (const [a, b] of SYN) x = x.replaceAll(a, `${a}${b.trim()} `); return x; }; // garde le mot d'origine et ajoute le synonyme
 
@@ -184,7 +187,7 @@ function score(item, n, qwords, cats) {
   for (const k of item.kws) {
     // (Buffy) un mot-clé fait seulement de mots d'aspect (« ouvert », « samedi ») compte moins que le sujet nommé
     if (n.includes(k)) {
-      s += (2 + k.trim().split(' ').length) * facetWeight(k.trim().split(' ')) + (k === n || k === n.trim().replace(DET, '') ? 10 : 0); // la question EST ce mot-clé (« code qr ») : fiche visée
+      s += (2 + k.trim().split(' ').length) * facetWeight(k.trim().split(' ')) + (k === n || k.trim() === n.trim().replace(DET, '') ? 10 : 0); // la question EST ce mot-clé (« code qr », « la bibliothèque ») : fiche visée
       exact++; for (const w of k.trim().split(' ')) hit.add(w);
     } // expression exacte : plus elle est longue, plus elle compte
     else if (k.length >= 7 && !k.trim().includes(' ')) {
@@ -210,7 +213,9 @@ function score(item, n, qwords, cats) {
   for (const set of [item.qfr, item.qen]) if (set.size) {
     let m = 0, all = 0;
     for (const w of set) { const k = TUNE.focusIdf ? idf(w) : 1; all += k; if (qwords.includes(w)) m += k; }
-    focus = Math.max(focus, m / all);
+    // Une fiche dont la question ne compte qu'un mot de contenu (« Y a-t-il du Wi-Fi dans les bibliothèques ? »)
+    // ne doit pas rafler tout le bonus de ciblage dès que ce mot apparaît : « la bibli » doit rester la bibliothèque.
+    focus = Math.max(focus, (m / all) * Math.min(1, set.size / 2));
   }
   // (Buffy) Les mots de la question de la fiche pèsent plus lourd que les mots-clés : chaque mot du sujet réellement
   // nommé dans la question de la fiche (son « titre ») compte en plus, pondéré par sa rareté. « Où se trouve le centre

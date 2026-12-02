@@ -4,6 +4,11 @@ export const CASES = [
   ['je veux créer un club', 'creer-club'], ['wifi eduroam', ['wifi', 'e-eduroam-connexion']], ['stationnement', 'stationnement'], ['how do I print', ['impression', 'c-impression-gratuite']],
   ['examen différé', 'examen-differe'], ['où manger', 'alimentation'], ['urgence', ['urgence', 'c-urgence-campus']], ['je me sens en dépression', 'sensitive'],
   ['bonjour', 'hello'], ['merci beaucoup', 'thanks'], ['quelle est la recette des crêpes', 'none'],
+  // Salutations telles qu'elles sont dites à la borne : le sujet qui suit ne doit pas être avalé
+  ['salutations', 'hello'], ['mes salutations', 'hello'], ['cc', 'hello'], ['good day', 'hello'], ['bonjour les amis', 'hello'],
+  ['tu fais quoi', 'smalltalk'], ['merci c est tout', 'thanks'],
+  ['bonjour la bibliothèque', ['bibliotheque', 'za-wifi-biblio']], ['salut la bibli', ['bibliotheque', 'd-morisset', 'za-wifi-biblio']],
+  ['bonjour le gym', 'c-ou-est-gym'], ['bonjour combien coûte le U-Pass', 'd-upass-cout'],
   ['ou est la biblioteque', 'bibliotheque'], ['parking on campus', 'stationnement'], ['code qr', 'resume-qr'],
   // Base élargie (novembre 2026)
   ['où est le gym', 'c-ou-est-gym'], ["j'ai perdu ma carte étudiante", 'c-carte-perdue'], ['quand commence la session d\'hiver', 'b-debut-hiver-2027'],

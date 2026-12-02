@@ -23,7 +23,8 @@ const SENSITIVE = ['sante mentale', 'mental health', 'suicide', 'suicidaire', 's
   'me sens nul', 'feel worthless', 'je vaux rien', 'worthless', 'peux plus de rien', 'pas bien mentalement', 'mentalement epuise', 'feel like a failure',
   'nothing matters', 'rien ne compte', 'sens tellement seul', 'sens tellement seule', 'seul a l universite', 'seule a l universite', 'so lonely', 'tellement deprime',
   'je vais mal', 'ca va pas du tout', 'not okay mentally', 'i m not ok', 'je suis pas ok', 'broken inside', 'je veux disparaitre', 'want to disappear'];
-const HELLO = ['bonjour', 'salut', 'allo', 'hello', 'hi', 'hey', 'bonsoir', 'coucou', 'yo', 'bon matin', 'good morning', 'good afternoon', 'good evening', 'hola', 'heya', 'howdy', 'bjr', 'slt', 'hii'];
+const HELLO = ['bonjour', 'salut', 'allo', 'hello', 'hi', 'hey', 'bonsoir', 'coucou', 'yo', 'bon matin', 'good morning', 'good afternoon', 'good evening', 'good day', 'hola', 'heya', 'hiya', 'howdy', 'bjr', 'slt', 'hii', 'cc',
+  'salutation', 'salutations'];
 const THANKS = ['merci', 'thanks', 'thank you', 'thx', 'super merci', 'merci beaucoup', 'ty', 'mercii', 'merci bcp'];
 // Bavardage : Gee-Gee répond quelques mots (textes st_<intention> dans js/i18n.js) au lieu d'une fiche sans rapport.
 // Une expression de plusieurs mots compte si la phrase est courte ; un mot seul (« aide », « ok ») doit être
@@ -31,12 +32,12 @@ const THANKS = ['merci', 'thanks', 'thank you', 'thx', 'super merci', 'merci bea
 const SMALLTALK = [
   ['bye', ['bonne fin de semaine', 'have a good one', 'bye gee gee', 'je m en vais', 'i m leaving', 'gotta go', 'faut que j y aille', 'a la revoyure', 'peace', 'au revoir', 'bye', 'bye bye', 'a plus', 'a plus tard', 'a la prochaine', 'bonne journee', 'bonne soiree', 'bonne fin de journee', 'see you',
     'see ya', 'goodbye', 'good bye', 'ciao', 'tchao', 'a bientot', 'a tantot', 'later', 'have a good day', 'have a nice day', 'take care', 'bonne nuit', 'good night']],
-  ['howareyou', ['sa va', 'how have you been', 'comment tu te sens', 'how do you feel', 'you doing ok', 'you ok', 'tu vas ok', 'ca va bien toi',  'tu vas comment', 'ca va toi', 'and you', 'et toi', 'how was your day', 'ta journee', 'comment ca va', 'ca va', 'comment vas tu', 'comment tu vas', 'tu vas bien', 'vas tu bien', 'how are you', 'how r u', 'how are u', 'hows it going',
+  ['howareyou', ['tu fais quoi', 'qu est ce que tu fais', 'tu fais quoi de beau', 'sa va', 'how have you been', 'comment tu te sens', 'how do you feel', 'you doing ok', 'you ok', 'tu vas ok', 'ca va bien toi',  'tu vas comment', 'ca va toi', 'and you', 'et toi', 'how was your day', 'ta journee', 'comment ca va', 'ca va', 'comment vas tu', 'comment tu vas', 'tu vas bien', 'vas tu bien', 'how are you', 'how r u', 'how are u', 'hows it going',
     'how is it going', 'how s it going', 'how you doing', 'what s up', 'whats up', 'wassup', 'quoi de neuf', 'ca roule', 'sava', 'cava', 'ca va bien', 'comment ca va aujourd hui']],
   ['whoareyou', ['t ki', 'tes ki', 'ki es tu', 'vrai cheval', 'real horse', 'chatgpt', 'qui t a cree', 'qui t a fait', 'who made you', 'who created you', 'who built you', 't es tu un humain', 'real person', 'vraie personne', 'pourquoi t es un cheval', 'chatbot', 'es tu un chatbot', 'boy or a girl', 'gars ou fille', 'garcon ou fille', 'fille ou gars', 'are you a boy', 'es tu un gars',  'why are you a horse', 'what kind of animal', 'quel animal', 'are you alive', 'es tu vivant', 'tu es une machine', 'are you a bot', 'es tu un bot', 't es qui', 'tu es qui', 'qui es tu', 'tes qui', 'c est quoi ton nom', 'quel est ton nom', 'comment tu t appelle', 'comment tu t appelles', 'ton nom',
     'who are you', 'who r u', 'what s your name', 'whats your name', 'what is your name', 'your name', 'es tu un robot', 't es un robot', 'tu es un robot', 'are you a robot',
     'es tu une ia', 't es une ia', 'tu es une ia', 'are you an ai', 'are you ai', 'are you real', 'es tu humain', 'es tu reel', 'tu es quoi', 't es quoi', 'what are you',
-    'es tu un cheval', 'are you a horse', 'c est qui gee gee', 'who is gee gee', 'qui est gee gee', 'tu es un humain', 'are you human']],
+    'es tu un cheval', 'tu es un cheval', 'are you a horse', 'c est qui gee gee', 'who is gee gee', 'qui est gee gee', 'tu es un humain', 'are you human']],
   ['help', ['besoin d aide', 'j ai besoin d aide', 'jai besoin d aide', 'what are you for', 'quelles questions', 'what questions', 'what should i ask', 'je sais pas quoi demander', 'je sais pas quoi te demander', 'je sais pas quoi te poser',  'i don t know what to ask', 'comment ca fonctionne', 'how does it work', 'instructions', 'mode d emploi', 'aide', 'aide moi', 'help', 'help me', 'tu peux faire quoi', 'que peux tu faire', 'qu est ce que tu peux faire', 'what can you do', 'what can i ask',
     'what can i ask you', 'je peux te demander quoi', 'je peux te poser quoi', 'comment ca marche', 'how does this work', 'how do i use this', 'how do i use you',
     'tu sers a quoi', 'what do you do', 'what are you for', 'a quoi tu sers', 'qu est ce que je peux te demander', 'comment je t utilise', 'je comprends pas comment ca marche']],
@@ -50,9 +51,16 @@ const SMALLTALK = [
   ['yesno', ['ben non', 'ben oui', 'bah oui', 'bah non', 'non merci', 'no thanks', 'no thank you', 'c est bon', 'that s all', 'c est tout', 'rien', 'nothing', 'pas pour l instant', 'not now', 'merci c est tout', 'mmm', 'hmm', 'ah ok', 'oh ok', 'bof', 'mouais', 'meh',  'okk', 'vrm', 'vraiment', 'really', 'ok', 'okay', 'oki', 'oui', 'non', 'd accord', 'dac', 'cool', 'yes', 'no', 'nope', 'yep', 'yeah', 'ouais', 'ouin', 'correct', 'parfait', 'super', 'k',
     'ok merci', 'sure', 'alright', 'all right', 'got it', 'compris', 'je vois', 'i see', 'pas grave', 'ok cool', 'nah', 'si']]
 ].map(([id, list]) => [id, list.map(norm)]); // même normalisation que la question (accents, pluriels : « ouais » → « ouai »)
-const THANKS_WORDS = new Set('merci mercii thanks thank thx ty cheers gros grand ben bin infiniment beaucoup bcp mille fois encore tellement so much lot lots big many again vraiment super top'.split(' '));
+const THANKS_WORDS = new Set('merci mercii thanks thank thx ty cheers gros grand ben bin infiniment beaucoup bcp mille fois encore tellement so much lot lots big many again vraiment super top tout tou'.split(' '));
 const LAUGH = new Set('lol lool mdr ptdr haha hahaha hihi hehe xd lmao rofl'.split(' '));
 const FILLER = new Set('gee geegee gg stp svp please pls hey yo dis alors donc euh hum bien vraiment really so well toi you lol haha'.split(' '));
+// Mots d'une salutation ou d'une formule sociale : ils ne disent rien du sujet. On les met de côté pour savoir si
+// la phrase est vraiment une salutation (« bonjour les amis ») ou une question (« bonjour, la bibliothèque ? »).
+const GREET_WORDS = new Set(HELLO.map((h) => norm(h).trim()).join(' ').split(' ').filter(Boolean));
+// Déterminant en tête : « la bibliothèque » nomme le même sujet que « bibliothèque » (bonus de mot-clé exact).
+const DET = /^(?:le|la|les|l|un|une|des|de|du|d|mon|ma|mes|ton|ta|tes|son|sa|ses|ce|cette|ces|quel|quelle) /;
+const SOCIAL = new Set([...GREET_WORDS, ...THANKS_WORDS, ...FILLER, 'cv',
+  'tout', 'toute', 'tous', 'tou', 'monde', 'gens', 'everyone', 'everybody', 'all', 'there', 'day', 'journee', 'amis', 'amie', 'gang', 'folks', 'guys']);
 const squash = (x) => x.replace(/([a-z])\1+/g, '$1'); // « heyyy », « salutt », « okkk »
 const SQ = (x) => ` ${x.trim().split(' ').map(squash).join(' ')} `;
 const SMALLTALK_SQ = SMALLTALK.map(([id, list]) => [id, list.map(SQ)]);
@@ -176,7 +184,7 @@ function score(item, n, qwords, cats) {
   for (const k of item.kws) {
     // (Buffy) un mot-clé fait seulement de mots d'aspect (« ouvert », « samedi ») compte moins que le sujet nommé
     if (n.includes(k)) {
-      s += (2 + k.trim().split(' ').length) * facetWeight(k.trim().split(' ')) + (k === n ? 10 : 0); // la question EST ce mot-clé (« code qr ») : fiche visée
+      s += (2 + k.trim().split(' ').length) * facetWeight(k.trim().split(' ')) + (k === n || k === n.trim().replace(DET, '') ? 10 : 0); // la question EST ce mot-clé (« code qr ») : fiche visée
       exact++; for (const w of k.trim().split(' ')) hit.add(w);
     } // expression exacte : plus elle est longue, plus elle compte
     else if (k.length >= 7 && !k.trim().includes(' ')) {
@@ -225,17 +233,22 @@ function score(item, n, qwords, cats) {
 // opts.sem (facultatif) : ressemblance de sens entre la question et chaque fiche (même ordre que KB, de −1 à 1),
 // calculée par js/semantic.js. Sans elle, la recherche par mots-clés fonctionne seule, comme avant.
 export function findAnswer(text, { sem = null } = {}) {
-  const n = expand(norm(text));
+  const n0 = norm(text); // sans synonymes : sert aux salutations et au bavardage
+  // Une salutation en tête ne doit pas noyer le sujet : « bonjour, la bibliothèque ? » cherche « bibliothèque ».
+  const n = expand(` ${n0.split(' ').filter((w) => w && !GREET_WORDS.has(w)).join(' ')} `); // espaces gardées : « merci » doit rester « merci »
   const qwords = words(n);
   if (SENSITIVE.some((k) => n.includes(norm(k)))) return { type: 'sensitive' };
-  const all = n.trim().split(' ');
-  const st = smalltalk(n);
+  const all = n0.trim().split(' ');
+  const st = smalltalk(n0);
   if (st?.whole) return { type: 'smalltalk', intent: st.id };
-  if (all.length <= 4 && HELLO.some((h) => n.includes(` ${h} `) || ` ${all.map(squash).join(' ')} `.includes(` ${squash(h)} `))) return { type: 'hello' };
   // Remerciement : seul ou avec des mots d'insistance (« un gros merci », « merci infiniment ») tout de suite ; dans une
   // autre phrase, seulement si aucune fiche ne répond nettement (« MERCI medical equipment club » est le nom d'un club)
   const thanks = THANKS.some((h) => n.includes(norm(h))) && all.length <= 5;
   if (thanks && all.every((w) => THANKS_WORDS.has(w) || FILLER.has(w) || STOP.has(w))) return { type: 'thanks' };
+  // Salutation seule (« bonjour », « salutations », « bonjour les amis ») : Gee-Gee salue. S'il reste un sujet,
+  // c'est une question, et la suite cherche ce sujet (la salutation a déjà été retirée de n).
+  const content = all.filter((w) => !SOCIAL.has(w) && !SOCIAL.has(squash(w)) && !STOP.has(w) && w.length >= 2);
+  if (!content.length && all.length <= 6 && HELLO.some((h) => n0.includes(` ${h} `) || ` ${all.map(squash).join(' ')} `.includes(` ${squash(h)} `))) return { type: 'hello' };
   // « lol », « aaaaaa », « kdkdkd lol », ou rien de lisible (« ... », « ???? »)
   if (!n.trim() || (all.every((w) => LAUGH.has(w) || gibberish(w) || w.length < 2) && all.some((w) => LAUGH.has(w) || gibberish(w)))) return { type: 'unclear', alts: [], top: [] };
   // (sur le texte sans la règle des pluriels : « temps » doit rester « temps », « senators » rester « senators »)

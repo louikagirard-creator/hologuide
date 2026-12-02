@@ -28,6 +28,8 @@
   <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></symbol>
   <symbol id="i-contrast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6z"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6"/></g></symbol>
 </svg>
 
 <div class="box">
@@ -38,7 +40,15 @@
 <div class="panel">
 <header class="masthead">
   <button class="wordmark" id="brand" type="button">HoloGuide</button>
-  <span class="where">Holotech <span class="sep">·</span> INNOVA</span>
+  <div class="masthead-side">
+    <span class="where">Holotech <span class="sep">·</span> INNOVA</span>
+    <!-- Boutons d'accessibilité : taille du texte et thème clair/sombre, accessibles d'un seul toucher -->
+    <div class="a11y" role="group" aria-label="Accessibilité · Accessibility">
+      <button class="a11y-btn" id="fontDown" type="button" data-aria="textDown" aria-label="Réduire le texte"><span aria-hidden="true">A−</span></button>
+      <button class="a11y-btn" id="fontUp" type="button" data-aria="textUp" aria-label="Agrandir le texte"><span aria-hidden="true">A+</span></button>
+      <button class="a11y-btn" id="themeBtn" type="button" aria-pressed="false" data-aria="darkMode" aria-label="Mode sombre" title="Mode sombre"><svg><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
 </header>
 
 <!-- 1. Veille -->

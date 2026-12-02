@@ -524,3 +524,52 @@ body.contrast .src, body.contrast .choice, body.contrast .seg-btn, body.contrast
 .ai-card .ai-badge { margin: 0 0 0.4rem; padding: 0; background: none; color: #1f2a44; }
 .ai-text { font-size: 1.02rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
 .ai-card .list { background: #fff; margin-top: 0.6rem; }
+
+/* =========================================================
+   Boutons d'accessibilité (taille du texte, thème clair/sombre)
+   ========================================================= */
+.masthead { align-items: center; }
+.masthead-side { display: flex; align-items: center; justify-content: flex-end; gap: 0.4rem 0.9rem; flex-wrap: wrap; }
+.a11y { display: flex; gap: 0.3rem; }
+.a11y-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.2rem;
+  min-width: 2.6rem; min-height: 2.6rem; padding: 0 0.55rem;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--soft);
+  color: var(--ink); font-size: 1rem; font-weight: 800; line-height: 1;
+}
+.a11y-btn svg { width: 1.25rem; height: 1.25rem; }
+.a11y-btn:active { background: var(--soft-2); }
+.a11y-btn:disabled { opacity: 0.4; cursor: default; }
+.a11y-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* ---------- Mode sombre ----------
+   Mêmes composants, jetons inversés : le fond devient presque noir, le texte blanc cassé,
+   l'accent grenat est éclairci pour rester lisible. Les plans, cartes et codes QR restent sur blanc
+   (ils doivent rester lisibles et scannables). */
+body.dark {
+  --bg: #101013; --ink: #f7f5f1; --mute: #dcd8d1; --dim: #b9b4ac;
+  --faint: rgba(255, 255, 255, 0.16); --line: rgba(255, 255, 255, 0.34);
+  --soft: #1b1b20; --soft-2: #24242a;
+  --accent: #ff7186; --garnet: #ff7186;
+  color-scheme: dark;
+}
+body.dark .card, body.dark .drawer { background: #17171b; }
+body.dark .close-corner, body.dark .actions .tool, body.dark .pill, body.dark .take,
+body.dark .chip.all, body.dark .ai-card .list { background: var(--soft); color: var(--ink); }
+body.dark .choice[aria-pressed="true"] { background: var(--soft-2); }
+body.dark .primary, body.dark .talk, body.dark .send, body.dark .mic.on,
+body.dark .choices.three .choice[aria-pressed="true"], body.dark .chip:active,
+body.dark .pill:active, body.dark .dock-btn .count { color: #14141a; }
+body.dark .dock-btn:active, body.dark .dock-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #14141a; }
+body.dark .dock-btn.end { background: rgba(255, 113, 134, 0.16); }
+body.dark .toast { background: var(--soft-2); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+body.dark .ai-badge, body.dark .ai-card { background: #20242e; color: #dfe6f8; }
+body.dark .ai-card .ai-badge { background: none; }
+body.dark .spoken.reading .w { color: var(--dim); }
+body.dark .askbar input::placeholder { color: var(--dim); }
+body.dark .set-row { border-bottom-color: var(--faint); }
+body.dark .qr, body.dark .take-qr, body.dark .plan img, body.dark #lightbox img,
+body.dark .step-map, body.dark .link-qr { background: #fff; }
+/* Contraste élevé dans le mode sombre */
+body.dark.contrast { --ink: #fff; --mute: #fff; --dim: #ececec; --line: #fff; --faint: rgba(255, 255, 255, 0.4); }
+body.dark .seg-btn[aria-pressed="true"] { color: #14141a; }

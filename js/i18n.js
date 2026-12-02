@@ -15,7 +15,7 @@ export const TEXT = {
       visitor: 'Bienvenue à l\'Université d\'Ottawa ! Je suis Gee-Gee. Je peux t\'orienter sur le campus. Que cherches-tu ?'
     },
     askPh: 'Écris ta question…', ask: 'Ta question', send: 'Envoyer', mic: 'Parler', listening: 'Je t\'écoute…', micError: 'Je n\'ai pas bien entendu. Réessaie ou écris ta question.',
-    topics: 'Sujets', langBtn: 'EN', textDown: 'Texte plus petit', textUp: 'Taille du texte', contrast: 'Contraste élevé', voice: 'Voix', end: 'Terminer',
+    topics: 'Sujets', langBtn: 'EN', textDown: 'Réduire le texte', textUp: 'Agrandir le texte', darkMode: 'Mode sombre', lightMode: 'Mode clair', contrast: 'Contraste élevé', voice: 'Voix', end: 'Terminer',
     sources: 'Source officielle', verified: 'vérifiée le', pointer: 'Pour les détails à jour, consulte la page officielle :', time: 'Réponse en {ms} ms',
     helpful: 'Cette réponse t\'aide ?', yes: 'Oui', no: 'Non', thanksFb: 'Merci pour ton avis !', related: 'Aussi :', topicIntro: 'Voici ce que je peux te dire sur « {cat} » :',
     hello: 'Salut ! Qu\'est-ce que je peux faire pour toi ?', thanks: 'Avec plaisir ! As-tu une autre question ?',
@@ -63,7 +63,7 @@ export const TEXT = {
       visitor: 'Welcome to the University of Ottawa! I\'m Gee-Gee and I can help you find your way. What are you looking for?'
     },
     askPh: 'Type your question…', ask: 'Your question', send: 'Send', mic: 'Speak', listening: 'I\'m listening…', micError: 'I didn\'t catch that. Try again or type your question.',
-    topics: 'Topics', langBtn: 'FR', textDown: 'Smaller text', textUp: 'Text size', contrast: 'High contrast', voice: 'Voice', end: 'End',
+    topics: 'Topics', langBtn: 'FR', textDown: 'Smaller text', textUp: 'Bigger text', darkMode: 'Dark mode', lightMode: 'Light mode', contrast: 'High contrast', voice: 'Voice', end: 'End',
     sources: 'Official source', verified: 'checked on', pointer: 'For up-to-date details, see the official page:', time: 'Answered in {ms} ms',
     helpful: 'Was this helpful?', yes: 'Yes', no: 'No', thanksFb: 'Thanks for your feedback!', related: 'Also:', topicIntro: 'Here is what I can tell you about "{cat}":',
     hello: 'Hi! What can I do for you?', thanks: 'You\'re welcome! Any other question?',

@@ -17,7 +17,8 @@ const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const IDLE_MS = 45000, IDLE_COUNTDOWN = 15, SESSION_NOTICE_MS = 180000, END_COUNTDOWN = 30;
 
 const DEFAULTS = { mascot: 'geegee', useAI: Boolean(AI_ENDPOINT), voice: true, // IA en ligne activée dès que le relais est configuré ; IA du navigateur à activer à la main
-  scale: 1, contrast: false, speed: 1, volume: 1, highlight: true, calm: false, font: 'std', spacing: 'normal', patience: 1, qr: true };
+  scale: 1, theme: 'light', contrast: false, speed: 1, volume: 1, highlight: true, calm: false, font: 'std', spacing: 'normal', patience: 1, qr: true };
+const SCALES = [1, 1.2, 1.4]; // tailles offertes par les boutons A− / A+ (mêmes valeurs que dans Paramètres)
 const state = { lang: 'fr', profile: 'student', ...DEFAULTS, session: null, idleTimer: null, idleTick: null, endTick: null };
 const t = (key) => TEXT[state.lang][key];
 const L = (o) => (o && typeof o === 'object' ? o[state.lang] || o.fr : o);
@@ -63,6 +64,19 @@ function applyText() {
   $('#attractEn').textContent = TEXT.en.attractSub;
   // Sans reconnaissance vocale (certains navigateurs) : le champ texte remplace le bouton « Parler »
   $('#micBtn').hidden = !canListen; $('#typeBtn').hidden = !canListen; if (!canListen) $('#askForm').hidden = false;
+  applyA11y(); // les libellés des boutons d'accessibilité suivent la langue
+}
+
+// Boutons d'accessibilité du haut : taille du texte et thème clair/sombre.
+function applyA11y() {
+  const dark = state.theme === 'dark';
+  $('#fontDown').disabled = state.scale <= SCALES[0];
+  $('#fontUp').disabled = state.scale >= SCALES[SCALES.length - 1];
+  const theme = $('#themeBtn');
+  theme.setAttribute('aria-pressed', String(dark));
+  const label = t(dark ? 'lightMode' : 'darkMode');
+  theme.setAttribute('aria-label', label); theme.title = label;
+  $('use', theme).setAttribute('href', dark ? '#i-sun' : '#i-moon');
 }
 
 // ---------- Écrans ----------
@@ -431,11 +445,14 @@ const SETTINGS = [
 function applySettings() {
   document.documentElement.style.setProperty('--scale', state.scale);
   gg?.setStyle?.(state.mascot);
+  document.body.classList.toggle('dark', state.theme === 'dark');
+  document.documentElement.style.colorScheme = state.theme === 'dark' ? 'dark' : 'light';
   document.body.classList.toggle('contrast', state.contrast);
   document.body.classList.toggle('calm', state.calm);
   document.body.classList.toggle('legible', state.font === 'legible');
   document.body.classList.toggle('airy', state.spacing === 'wide');
   document.body.classList.toggle('no-qr', !state.qr);
+  applyA11y();
   resetIdle();
   if (!state.voice) { stopSpeaking(); gg?.stopTalking(); }
   if (!state.highlight || !state.voice) $$('.spoken.reading').forEach((p) => p.classList.remove('reading'));
@@ -515,6 +532,16 @@ function bind() {
   });
   $('#langBtn').addEventListener('click', () => { state.lang = state.lang === 'fr' ? 'en' : 'fr'; applyText(); viewHome(t('homeTitle')); });
   $('#settingsBtn').addEventListener('click', openSettings);
+  // Boutons d'accessibilité : un toucher suffit, sans ouvrir les Paramètres.
+  const stepScale = (dir) => {
+    const i = Math.max(0, SCALES.indexOf(state.scale));
+    const next = SCALES[Math.min(SCALES.length - 1, Math.max(0, i + dir))];
+    if (next === state.scale) return;
+    state.scale = next; applySettings();
+  };
+  $('#fontDown').addEventListener('click', () => stepScale(-1));
+  $('#fontUp').addEventListener('click', () => stepScale(1));
+  $('#themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applySettings(); });
   $('#typeBtn').addEventListener('click', (e) => { // affiche ou cache le champ pour écrire
     const open = $('#askForm').hidden; $('#askForm').hidden = !open; e.currentTarget.setAttribute('aria-pressed', String(open));
     if (open) $('#askInput').focus();

@@ -399,7 +399,7 @@ body.calm *, body.calm *::before, body.calm *::after { animation: none !importan
   min-width: 0; min-height: 3.5rem; padding: 0.35rem 0.1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
   color: var(--ink); font-size: clamp(0.6rem, 2.9cqi, 0.78rem); font-weight: 600; line-height: 1.1; text-align: center;
 }
-.dock-btn > span:not(.count) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-btn > span:not(.count) { max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
 .dock-btn svg { width: 1.35rem; height: 1.35rem; }
 .dock-btn:active, .dock-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .dock-btn.end { color: var(--accent); border-color: rgba(143, 0, 26, 0.35); }
